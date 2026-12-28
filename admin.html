@@ -1,0 +1,2373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RepairProof | Admin Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+    --bg:#100b12;
+    --bg2:#17101a;
+    --sidebar:#1b111c;
+    --card:#211722;
+    --card2:#2b1c2b;
+    --wine:#792b4b;
+    --wine-light:#a44568;
+    --rose:#e3a0b5;
+    --gold:#d7b18b;
+    --white:#fff7fb;
+    --muted:#b9a7b5;
+    --border:#493044;
+    --green:#7ce0ae;
+    --red:#ff929e;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',Arial,sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(ellipse at 80% 0%,#54243b22,transparent 40%),
+        var(--bg);
+    color:var(--white);
+    transition:background .3s,color .3s;
+}
+
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+
+/* LOGIN */
+
+.login-screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:
+        radial-gradient(circle at 15% 15%,#87345640,transparent 35%),
+        radial-gradient(circle at 85% 85%,#a4456830,transparent 35%),
+        var(--bg);
+}
+
+.login-card{
+    width:100%;
+    max-width:420px;
+    padding:42px 36px;
+    background:linear-gradient(145deg,#2b1b2b,#1b121e);
+    border:1px solid #75405f;
+    border-radius:22px;
+    box-shadow:0 25px 80px #0008;
+    position:relative;
+    overflow:hidden;
+}
+
+.login-card:before{
+    content:"";
+    position:absolute;
+    height:4px;
+    top:0;
+    left:0;
+    right:0;
+    background:linear-gradient(90deg,#792b4b,#e3a0b5,#d7b18b);
+}
+
+.login-card h1{
+    color:var(--rose);
+    font-size:34px;
+    margin-bottom:9px;
+    letter-spacing:-1.5px;
+}
+
+.login-card p{
+    color:var(--muted);
+    margin-bottom:24px;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.login-card .field{margin-bottom:18px}
+
+/* LAYOUT */
+
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:255px;
+    background:linear-gradient(180deg,#211421,#170f19);
+    border-right:1px solid var(--border);
+    padding:25px 16px;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    display:flex;
+    flex-direction:column;
+    z-index:10;
+    overflow-y:auto;
+}
+
+.brand{
+    font-size:27px;
+    font-weight:800;
+    color:var(--rose);
+    padding:7px 12px 32px;
+    letter-spacing:-1.3px;
+}
+
+.brand span{color:var(--white)}
+
+.nav-title{
+    font-size:10px;
+    color:#a58b9e;
+    letter-spacing:2px;
+    font-weight:700;
+    padding:12px;
+}
+
+.nav-btn{
+    width:100%;
+    padding:13px 14px;
+    margin:4px 0;
+    text-align:left;
+    background:transparent;
+    color:#d2c1ce;
+    border-radius:11px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    font-size:12px;
+    font-weight:600;
+    transition:.25s;
+    border:1px solid transparent;
+}
+
+.nav-btn:hover{
+    background:#3c2639;
+    color:white;
+    transform:translateX(3px);
+}
+
+.nav-btn.active{
+    background:linear-gradient(110deg,#792b4b,#a44568);
+    color:white;
+    border-color:#c16b8d55;
+    box-shadow:0 7px 20px #a4487030;
+}
+
+.nav-icon{
+    width:23px;
+    height:23px;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    background:#ffffff0c;
+    border-radius:7px;
+    font-size:15px;
+    flex-shrink:0;
+}
+
+.sidebar-bottom{
+    margin-top:auto;
+    padding-top:18px;
+    border-top:1px solid #493044;
+}
+
+.logout{color:#ff9b9b}
+.logout:hover{background:#542b32}
+
+/* MAIN */
+
+.main{
+    margin-left:255px;
+    width:calc(100% - 255px);
+    padding:30px 38px;
+    max-width:1700px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:32px;
+    gap:15px;
+    padding:0 0 23px;
+    border-bottom:1px solid var(--border);
+}
+
+.topbar h1{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.topbar p{
+    color:var(--muted);
+    margin-top:7px;
+    font-size:12px;
+}
+
+.topbar-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.admin-tag{
+    background:#3a2638;
+    border:1px solid #70405c;
+    padding:10px 17px;
+    border-radius:30px;
+    color:var(--rose);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    white-space:nowrap;
+}
+
+/* THEME TOGGLE */
+
+.theme-toggle{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:10px 15px;
+    border-radius:30px;
+    background:linear-gradient(110deg,#3a2638,#493044);
+    border:1px solid #70405c;
+    color:#fff7fb;
+    font-size:11px;
+    font-weight:800;
+    transition:.25s;
+    white-space:nowrap;
+}
+
+.theme-toggle:hover{
+    transform:translateY(-2px);
+    border-color:var(--rose);
+    box-shadow:0 5px 15px #a4456830;
+}
+
+.theme-toggle span:first-child{
+    font-size:15px;
+}
+
+/* SECTIONS */
+
+.page-section{display:none}
+
+.page-section.active{
+    display:block;
+    animation:fadeIn .3s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(8px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.section-heading{
+    margin-bottom:24px;
+    padding-left:15px;
+    border-left:3px solid var(--wine-light);
+}
+
+.section-heading h2{
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:7px;
+    letter-spacing:-.5px;
+}
+
+.section-heading p{
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.6;
+}
+
+/* DASHBOARD STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:17px;
+    margin-bottom:25px;
+}
+
+.stat,.feedback-stat{
+    background:linear-gradient(145deg,#302031,#201621);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:23px;
+    position:relative;
+    overflow:hidden;
+    transition:.25s;
+}
+
+.stat:hover,.feedback-stat:hover{
+    transform:translateY(-4px);
+    border-color:#a44d74;
+    box-shadow:0 12px 25px #0004;
+}
+
+.stat:after{
+    content:"";
+    position:absolute;
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:#d783a522;
+    right:-38px;
+    top:-45px;
+}
+
+.stat:before{
+    content:"";
+    position:absolute;
+    height:3px;
+    width:45px;
+    left:23px;
+    bottom:0;
+    background:var(--rose);
+    border-radius:5px;
+}
+
+.stat small,.feedback-stat small{
+    color:var(--muted);
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+}
+
+.stat h2,.feedback-stat h2{
+    font-size:32px;
+    margin-top:15px;
+    color:var(--rose);
+    font-weight:800;
+    position:relative;
+    z-index:1;
+}
+
+/* PANELS AND CARDS */
+
+.panel,.form-card{
+    background:linear-gradient(145deg,#261a28,#1e1521);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:24px;
+    margin-bottom:20px;
+    box-shadow:0 8px 25px #0002;
+}
+
+.panel h3,.form-card h3{
+    font-size:15px;
+    font-weight:800;
+    margin-bottom:19px;
+    color:#f6dce8;
+}
+
+.grid-two{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+.field{margin-bottom:17px}
+.field.full{grid-column:1/-1}
+
+label{
+    display:block;
+    font-size:11px;
+    font-weight:700;
+    color:#dfcbd8;
+    margin-bottom:9px;
+}
+
+/* INPUTS */
+
+input,select,textarea{
+    width:100%;
+    padding:13px 14px;
+    border-radius:10px;
+    border:1px solid #523a50;
+    background:#171019;
+    color:white;
+    outline:none;
+    font-size:12px;
+    transition:.2s;
+}
+
+input:focus,select:focus,textarea:focus{
+    border-color:#d783a5;
+    box-shadow:0 0 0 3px #d783a51c;
+    background:#1d1420;
+}
+
+input::placeholder,textarea::placeholder{color:#806f7e}
+textarea{resize:vertical;min-height:95px}
+input[type=file]{padding:10px}
+
+/* BUTTONS */
+
+.btn{
+    padding:12px 19px;
+    border-radius:9px;
+    background:linear-gradient(110deg,#873456,#ad527b);
+    color:white;
+    font-weight:800;
+    font-size:11px;
+    transition:.25s;
+    box-shadow:0 4px 12px #a4456822;
+}
+
+.btn:hover{
+    background:linear-gradient(110deg,#a34469,#c56891);
+    transform:translateY(-2px);
+    box-shadow:0 7px 18px #a4456840;
+}
+
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+
+.btn.secondary{
+    background:#40303f;
+    box-shadow:none;
+    border:1px solid #65475d;
+}
+
+.btn.secondary:hover{background:#594055}
+
+.btn.danger{
+    background:#803c4c;
+    box-shadow:none;
+}
+
+.btn.danger:hover{background:#a64459}
+
+.btn.small{padding:8px 12px;font-size:10px}
+
+.actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-top:10px;
+}
+
+/* TABLES */
+
+.table-wrap{
+    overflow-x:auto;
+    border-radius:11px;
+    border:1px solid #493044;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+th,td{
+    text-align:left;
+    padding:15px 12px;
+    border-bottom:1px solid #392a38;
+    font-size:11px;
+    white-space:normal;
+    line-height:1.5;
+}
+
+th{
+    color:var(--gold);
+    font-weight:800;
+    background:#302031;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+    font-size:10px;
+}
+
+td{color:#e8dce4}
+tbody tr{transition:.2s}
+tbody tr:hover{background:#392538}
+tbody tr:last-child td{border-bottom:0}
+
+.empty{
+    color:var(--muted);
+    text-align:center;
+    padding:25px;
+    font-size:12px;
+}
+
+/* STATUS */
+
+.status{
+    display:inline-block;
+    padding:6px 11px;
+    border-radius:30px;
+    background:#443344;
+    color:#f2b5ce;
+    font-size:10px;
+    font-weight:800;
+    white-space:nowrap;
+}
+
+.status.approved{
+    background:#214b37;
+    color:#a5edc1;
+}
+
+.status.rejected{
+    background:#542b32;
+    color:#ffb0b0;
+}
+
+.status.pending{
+    background:#594727;
+    color:#ffdc9b;
+}
+
+.status-select{
+    min-width:125px;
+    padding:9px;
+    font-size:11px;
+}
+
+/* FILTERS */
+
+.filter-row,.history-tools{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:15px;
+}
+
+.filter-info{
+    font-size:11px;
+    color:var(--gold);
+    padding:10px 0;
+}
+
+.history-count{
+    color:var(--gold);
+    font-size:11px;
+    margin:15px 0;
+    font-weight:700;
+}
+
+/* MESSAGES */
+
+.message-list{
+    max-height:330px;
+    overflow:auto;
+    margin-bottom:15px;
+    padding-right:5px;
+}
+
+.message{
+    padding:16px;
+    margin-bottom:11px;
+    border-radius:12px;
+    background:#302431;
+    border:1px solid #493342;
+}
+
+.message strong{
+    color:var(--rose);
+    font-size:11px;
+}
+
+.message p{
+    margin-top:8px;
+    font-size:12px;
+    line-height:1.7;
+    overflow-wrap:anywhere;
+}
+
+.message small{
+    display:block;
+    color:var(--muted);
+    margin-top:8px;
+    font-size:10px;
+}
+
+/* PROFILE */
+
+.profile-preview{
+    background:#302431;
+    padding:20px;
+    border:1px solid #493342;
+    border-radius:12px;
+    line-height:2;
+    color:#d8c8d2;
+    font-size:12px;
+}
+
+/* HISTORY MODAL */
+
+.details-modal{
+    position:fixed;
+    inset:0;
+    background:#000c;
+    z-index:100;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    backdrop-filter:blur(5px);
+}
+
+.details-modal.open{display:flex}
+
+.modal-box{
+    width:100%;
+    max-width:850px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:#211722;
+    border:1px solid #70405c;
+    border-radius:17px;
+    padding:26px;
+    box-shadow:0 20px 70px #0008;
+}
+
+.modal-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
+}
+
+.modal-head h2{color:var(--rose);font-size:19px}
+
+.close-btn{
+    background:#493342;
+    color:white;
+    border-radius:8px;
+    padding:10px 14px;
+    font-size:11px;
+}
+
+.detail-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.detail-item{
+    background:#302431;
+    padding:15px;
+    border-radius:10px;
+    overflow-wrap:anywhere;
+    border:1px solid #493342;
+}
+
+.detail-item small{
+    display:block;
+    color:var(--gold);
+    margin-bottom:8px;
+    font-size:10px;
+}
+
+.detail-item p{font-size:12px;line-height:1.5}
+.detail-block{margin-top:23px}
+.detail-block h3{font-size:14px;color:var(--rose);margin-bottom:13px}
+
+.detail-photo{
+    width:130px;
+    height:110px;
+    object-fit:cover;
+    border-radius:9px;
+    margin:5px;
+    border:1px solid #63445a;
+}
+
+.timeline-item{
+    border-left:2px solid var(--wine-light);
+    padding:4px 0 14px 15px;
+    margin-left:6px;
+}
+
+.timeline-item strong{color:var(--rose)}
+.timeline-item small{display:block;color:var(--muted);margin-top:5px}
+
+.detail-line{
+    background:#302431;
+    padding:14px;
+    border-radius:9px;
+    margin-bottom:9px;
+    font-size:11px;
+    line-height:1.9;
+}
+
+/* FEEDBACK */
+
+.rating-stars{
+    color:#ffc857;
+    font-size:22px;
+    letter-spacing:2px;
+}
+
+.feedback-stat{
+    background:linear-gradient(145deg,#302431,#211722);
+    border:1px solid #493342;
+    border-radius:13px;
+    padding:20px;
+}
+
+.feedback-card{
+    background:#211a22;
+    border:1px solid #493342;
+    border-radius:13px;
+    padding:20px;
+    margin-bottom:14px;
+    transition:.2s;
+}
+
+.feedback-card:hover{
+    border-color:#a44d74;
+    transform:translateY(-2px);
+}
+
+.feedback-card .rating-stars{margin:10px 0}
+.feedback-card p{line-height:1.7;margin-top:8px;overflow-wrap:anywhere;font-size:12px}
+.feedback-meta{color:var(--muted);font-size:10px;line-height:1.9;margin-top:12px}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-track{background:#171019}
+::-webkit-scrollbar-thumb{background:#75405f;border-radius:20px}
+
+/* LIGHT THEME */
+
+body[data-theme="light"]{
+    --bg:#f5eff4;
+    --bg2:#ffffff;
+    --sidebar:#fffafd;
+    --card:#ffffff;
+    --card2:#f8eff5;
+    --wine:#873456;
+    --wine-light:#a44568;
+    --rose:#963c64;
+    --gold:#906a3c;
+    --white:#302333;
+    --muted:#786a78;
+    --border:#e5d5e1;
+
+    background:
+        radial-gradient(ellipse at 80% 0%,#e9c8d922,transparent 40%),
+        var(--bg);
+    color:var(--white);
+}
+
+/* Login light */
+
+body[data-theme="light"] .login-screen{
+    background:
+        radial-gradient(circle at 15% 15%,#e8c6d840,transparent 35%),
+        radial-gradient(circle at 85% 85%,#d9a5c030,transparent 35%),
+        var(--bg);
+}
+
+body[data-theme="light"] .login-card{
+    background:linear-gradient(145deg,#ffffff,#f8eff5);
+    border-color:#dfbfd0;
+    box-shadow:0 25px 80px #6c3a5520;
+}
+
+body[data-theme="light"] .login-card h1{color:#963c64}
+
+/* Sidebar light */
+
+body[data-theme="light"] .sidebar{
+    background:linear-gradient(180deg,#fffafd,#f7eff5);
+    border-color:#e5d5e1;
+}
+
+body[data-theme="light"] .brand span{color:#302333}
+body[data-theme="light"] .nav-title{color:#987f91}
+
+body[data-theme="light"] .nav-btn{
+    color:#5e4b5c;
+}
+
+body[data-theme="light"] .nav-btn:hover{
+    background:#f0e3ec;
+    color:#71334f;
+}
+
+body[data-theme="light"] .nav-btn.active{
+    background:linear-gradient(110deg,#792b4b,#a44568);
+    color:#fff;
+}
+
+body[data-theme="light"] .nav-icon{
+    background:#8f42651a;
+}
+
+body[data-theme="light"] .sidebar-bottom{
+    border-color:#e5d5e1;
+}
+
+body[data-theme="light"] .logout{color:#b33d51}
+
+/* Topbar light */
+
+body[data-theme="light"] .topbar{
+    border-color:#e5d5e1;
+}
+
+body[data-theme="light"] .admin-tag{
+    background:#f5e5ed;
+    border-color:#e2c3d3;
+    color:#873456;
+}
+
+body[data-theme="light"] .theme-toggle{
+    background:linear-gradient(110deg,#fff,#f1e3ec);
+    border-color:#dfbfd0;
+    color:#603047;
+}
+
+body[data-theme="light"] .theme-toggle:hover{
+    background:#f4e5ed;
+}
+
+/* Cards and panels light */
+
+body[data-theme="light"] .stat,
+body[data-theme="light"] .feedback-stat{
+    background:linear-gradient(145deg,#fff,#f8eff5);
+    border-color:#e5d5e1;
+    box-shadow:0 7px 20px #6030470d;
+}
+
+body[data-theme="light"] .stat:hover,
+body[data-theme="light"] .feedback-stat:hover{
+    border-color:#c98aa9;
+    box-shadow:0 12px 25px #60304718;
+}
+
+body[data-theme="light"] .panel,
+body[data-theme="light"] .form-card{
+    background:linear-gradient(145deg,#fff,#fcf7fa);
+    border-color:#e5d5e1;
+    box-shadow:0 8px 25px #6030470c;
+}
+
+body[data-theme="light"] .panel h3,
+body[data-theme="light"] .form-card h3{
+    color:#71334f;
+}
+
+body[data-theme="light"] label{
+    color:#594455;
+}
+
+/* Inputs light */
+
+body[data-theme="light"] input,
+body[data-theme="light"] select,
+body[data-theme="light"] textarea{
+    background:#fff;
+    color:#342638;
+    border-color:#ddcbd9;
+}
+
+body[data-theme="light"] input:focus,
+body[data-theme="light"] select:focus,
+body[data-theme="light"] textarea:focus{
+    background:#fff;
+    border-color:#b45b82;
+    box-shadow:0 0 0 3px #d783a51c;
+}
+
+body[data-theme="light"] input::placeholder,
+body[data-theme="light"] textarea::placeholder{
+    color:#9a8997;
+}
+
+body[data-theme="light"] input[type=file]{
+    color:#594455;
+}
+
+/* Buttons light */
+
+body[data-theme="light"] .btn.secondary{
+    background:#f1e7ef;
+    color:#57384e;
+    border-color:#ddc9d9;
+}
+
+body[data-theme="light"] .btn.secondary:hover{
+    background:#e8d8e4;
+}
+
+body[data-theme="light"] .btn.danger{
+    color:#fff;
+}
+
+/* Tables light */
+
+body[data-theme="light"] .table-wrap{
+    border-color:#e4d5e1;
+}
+
+body[data-theme="light"] th,
+body[data-theme="light"] td{
+    border-color:#eadfe8;
+}
+
+body[data-theme="light"] th{
+    background:#f1e5ed;
+    color:#805331;
+}
+
+body[data-theme="light"] td{
+    color:#463746;
+}
+
+body[data-theme="light"] tbody tr:hover{
+    background:#f8edf3;
+}
+
+/* Status light */
+
+body[data-theme="light"] .status{
+    background:#f2e4ed;
+    color:#8a3e61;
+}
+
+body[data-theme="light"] .status.approved{
+    background:#e0f3e8;
+    color:#276b45;
+}
+
+body[data-theme="light"] .status.rejected{
+    background:#fbe6e7;
+    color:#a33d4a;
+}
+
+body[data-theme="light"] .status.pending{
+    background:#fff2d9;
+    color:#90611a;
+}
+
+/* Messages and profile light */
+
+body[data-theme="light"] .message,
+body[data-theme="light"] .profile-preview,
+body[data-theme="light"] .detail-item,
+body[data-theme="light"] .detail-line,
+body[data-theme="light"] .feedback-card{
+    background:#fff;
+    border-color:#e6d8e3;
+    color:#443447;
+}
+
+body[data-theme="light"] .message strong,
+body[data-theme="light"] .feedback-card strong{
+    color:#873456;
+}
+
+body[data-theme="light"] .message p,
+body[data-theme="light"] .feedback-card p{
+    color:#514354;
+}
+
+body[data-theme="light"] .profile-preview{
+    color:#443447;
+}
+
+body[data-theme="light"] .feedback-meta{
+    color:#786a78;
+}
+
+/* Modal light */
+
+body[data-theme="light"] .modal-box{
+    background:#fff;
+    color:#302334;
+    border-color:#d8b8ca;
+}
+
+body[data-theme="light"] .close-btn{
+    background:#f0e4ec;
+    color:#50394d;
+}
+
+body[data-theme="light"] .detail-item small{
+    color:#906a3c;
+}
+
+body[data-theme="light"] .detail-item p{
+    color:#443447;
+}
+
+body[data-theme="light"] .detail-line{
+    color:#443447;
+}
+
+body[data-theme="light"] .timeline-item strong{
+    color:#873456;
+}
+
+body[data-theme="light"] .timeline-item small{
+    color:#786a78;
+}
+
+/* Scrollbar light */
+
+body[data-theme="light"] ::-webkit-scrollbar-track{
+    background:#f2eaf0;
+}
+
+body[data-theme="light"] ::-webkit-scrollbar-thumb{
+    background:#c99bb5;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+    .main{padding:25px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:900px){
+    .sidebar{width:205px}
+    .main{
+        margin-left:205px;
+        width:calc(100% - 205px);
+        padding:22px;
+    }
+    .grid-two{grid-template-columns:1fr}
+}
+
+@media(max-width:650px){
+    .layout{display:block}
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+        padding:13px;
+        display:block;
+    }
+    .brand{padding:8px 10px 16px}
+    .nav-title{display:none}
+    .nav-menu{
+        display:flex;
+        overflow-x:auto;
+        gap:5px;
+        padding-bottom:8px;
+    }
+    .nav-btn{
+        width:auto;
+        white-space:nowrap;
+        padding:10px 12px;
+        font-size:10px;
+    }
+    .sidebar-bottom{margin-top:5px;padding-top:5px}
+    .main{margin:0;width:100%;padding:20px 14px}
+    .topbar h1{font-size:22px}
+    .topbar{margin-bottom:25px}
+    .topbar-right{gap:7px}
+    .admin-tag{font-size:9px;padding:9px 11px}
+    .theme-toggle{font-size:10px;padding:9px 11px}
+    .stats{grid-template-columns:1fr 1fr;gap:10px}
+    .stat,.feedback-stat{padding:16px}
+    .stat h2,.feedback-stat h2{font-size:25px}
+    .grid-two,.form-grid,.filter-row,.history-tools,.detail-grid{grid-template-columns:1fr}
+    .field.full{grid-column:auto}
+    .panel,.form-card{padding:17px}
+    .modal-box{padding:16px}
+    .section-heading h2{font-size:20px}
+}
+
+@media(max-width:380px){
+    .stats{grid-template-columns:1fr}
+    .topbar{align-items:flex-start}
+    .topbar-right{flex-direction:column;align-items:flex-end}
+}
+
+/* =====================================
+   REPAIRPROOF - SHARED ANIMATED BACKGROUND
+   Add this block to BOTH admin.html
+   and customer.html
+===================================== */
+
+body {
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+}
+
+/* Floating glow background */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -25%;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 18% 25%,
+            rgba(164, 69, 104, 0.20),
+            transparent 23%
+        ),
+        radial-gradient(
+            circle at 78% 20%,
+            rgba(215, 161, 143, 0.13),
+            transparent 22%
+        ),
+        radial-gradient(
+            circle at 55% 75%,
+            rgba(121, 43, 75, 0.20),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(227, 160, 181, 0.12),
+            transparent 20%
+        );
+
+    filter: blur(18px);
+    animation: repairGlow 18s ease-in-out infinite alternate;
+}
+
+/* Floating tiny particles */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, rgba(227,160,181,.48) 1px, transparent 2px),
+        radial-gradient(circle, rgba(215,161,143,.35) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,255,255,.20) 1px, transparent 2px);
+
+    background-size:
+        110px 110px,
+        170px 170px,
+        230px 230px;
+
+    background-position:
+        0 0,
+        45px 70px,
+        100px 30px;
+
+    opacity: .32;
+    animation: repairParticles 35s linear infinite;
+}
+
+/* Keep all page content above background */
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Smooth glow movement */
+
+@keyframes repairGlow {
+    0% {
+        transform: translate3d(-2%, -1%, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(2%, 2%, 0) scale(1.05);
+    }
+
+    100% {
+        transform: translate3d(-1%, 3%, 0) scale(1.02);
+    }
+}
+
+/* Particle movement */
+
+@keyframes repairParticles {
+    from {
+        background-position:
+            0 0,
+            45px 70px,
+            100px 30px;
+    }
+
+    to {
+        background-position:
+            0 -220px,
+            45px -300px,
+            100px -400px;
+    }
+}
+
+/* LIGHT MODE BACKGROUND */
+
+body[data-theme="light"]::before {
+    background:
+        radial-gradient(
+            circle at 18% 25%,
+            rgba(233, 160, 193, 0.25),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 78% 20%,
+            rgba(215, 161, 143, 0.20),
+            transparent 23%
+        ),
+        radial-gradient(
+            circle at 55% 75%,
+            rgba(196, 133, 170, 0.18),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(255, 210, 224, 0.30),
+            transparent 20%
+        );
+
+    filter: blur(20px);
+}
+
+body[data-theme="light"]::after {
+    background-image:
+        radial-gradient(circle, rgba(164,69,104,.25) 1px, transparent 2px),
+        radial-gradient(circle, rgba(215,161,143,.30) 1px, transparent 2px),
+        radial-gradient(circle, rgba(164,69,104,.15) 1px, transparent 2px);
+
+    opacity: .35;
+}
+
+/* Admin login background transparency */
+
+.login-screen {
+    background: transparent;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+/* REPAIRPROOF - ORIGINAL HOMEPAGE BACKGROUND */
+
+body {
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(142, 47, 94, 0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(232, 160, 191, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #140C14,
+            #1D111D,
+            #100B12
+        ) !important;
+
+    background-attachment: fixed !important;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Soft pink glow */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 0;
+
+    background:
+        radial-gradient(
+            circle at 30% 35%,
+            rgba(232, 160, 191, 0.10),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 70% 65%,
+            rgba(142, 47, 94, 0.13),
+            transparent 30%
+        );
+
+    animation: repairGlow 14s ease-in-out infinite alternate;
+}
+
+/* Floating particles */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background-image:
+        radial-gradient(circle, rgba(232,160,191,.45) 1px, transparent 2px),
+        radial-gradient(circle, rgba(215,177,139,.35) 1px, transparent 2px);
+
+    background-size: 95px 95px, 145px 145px;
+    background-position: 0 0, 45px 55px;
+
+    animation: repairParticles 25s linear infinite;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes repairGlow {
+    from {
+        transform: translate(-2%, -1%) scale(1);
+    }
+    to {
+        transform: translate(2%, 2%) scale(1.08);
+    }
+}
+
+@keyframes repairParticles {
+    from {
+        background-position: 0 0, 45px 55px;
+    }
+    to {
+        background-position: 0 -180px, 45px -220px;
+    }
+}
+
+/* Light mode */
+body[data-theme="light"] {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(233,141,184,.20), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(217,161,143,.18), transparent 35%),
+        linear-gradient(135deg, #fff8fc, #f8eaf1, #fff1e9) !important;
+}
+
+body[data-theme="light"]::before {
+    opacity: .55;
+}
+
+body[data-theme="light"]::after {
+    opacity: .45;
+}
+
+.login-screen {
+    background: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <h1>RepairProof</h1>
+        <p>Shop Admin Login</p>
+        <form id="loginForm">
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter email" required>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+            </div>
+            <button class="btn" style="width:100%">Login</button>
+        </form>
+        <p style="margin:15px 0 0;font-size:11px">Demo login: enter any email and password.</p>
+        <p id="loginError" style="color:#ff9b9b;margin-top:10px"></p>
+    </div>
+</div>
+
+<div class="layout hidden" id="adminLayout">
+<aside class="sidebar">
+    <div class="brand">Repair<span>Proof</span></div>
+    <div class="nav-title">MAIN MENU</div>
+
+    <div class="nav-menu">
+        <button class="nav-btn active" data-section="dashboardSection"><span class="nav-icon">▦</span>Dashboard</button>
+        <button class="nav-btn" data-section="recordsSection"><span class="nav-icon">▤</span>Repair Records</button>
+        <button class="nav-btn" data-section="historySection"><span class="nav-icon">◷</span>Repair History</button>
+        <button class="nav-btn" data-section="newRepairSection"><span class="nav-icon">＋</span>New Repair</button>
+        <button class="nav-btn" data-section="approvalsSection"><span class="nav-icon">✓</span>Customer Approvals</button>
+        <button class="nav-btn" data-section="billSection"><span class="nav-icon">₹</span>Digital Bill</button>
+        <button class="nav-btn" data-section="messagesSection"><span class="nav-icon">✉</span>Customer Messages</button>
+        <button class="nav-btn" data-section="feedbackSection"><span class="nav-icon">★</span>Feedback & Ratings</button>
+        <button class="nav-btn" data-section="profileSection"><span class="nav-icon">⚙</span>Shop Profile</button>
+    </div>
+
+    <div class="sidebar-bottom">
+        <button class="nav-btn logout" id="logoutBtn"><span class="nav-icon">↪</span>Logout</button>
+    </div>
+</aside>
+
+<main class="main">
+    <div class="topbar">
+        <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p>Repair management system</p>
+        </div>
+
+        <div class="topbar-right">
+            <button type="button" class="theme-toggle" id="themeToggle">
+                <span id="themeIcon">☀️</span>
+                <span id="themeText">Light Mode</span>
+            </button>
+            <div class="admin-tag">SHOP ADMIN</div>
+        </div>
+    </div>
+
+    <section class="page-section active" id="dashboardSection">
+        <div class="section-heading">
+            <h2>Dashboard Overview</h2>
+            <p>Monitor your repair shop activities.</p>
+        </div>
+        <div class="stats">
+            <div class="stat"><small>Total Repairs</small><h2 id="totalRepairs">0</h2></div>
+            <div class="stat"><small>In Progress</small><h2 id="inProgress">0</h2></div>
+            <div class="stat"><small>Ready for Delivery</small><h2 id="readyRepairs">0</h2></div>
+            <div class="stat"><small>Delivered</small><h2 id="deliveredRepairs">0</h2></div>
+        </div>
+        <div class="panel">
+            <h3>Recent Repair Records</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tracking ID</th><th>Customer</th><th>Device</th><th>Status</th></tr></thead>
+                    <tbody id="recentTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section" id="recordsSection">
+        <div class="section-heading"><h2>Repair Records</h2><p>Search, filter and update all repair jobs.</p></div>
+        <div class="panel">
+            <div class="filter-row">
+                <div class="field"><label>Search Tracking ID, Customer Name or Phone</label><input id="recordSearch" placeholder="Type tracking ID, name or phone..."></div>
+                <div class="field"><label>Filter by Repair Status</label><select id="recordStatusFilter"><option value="">All Status</option><option>Received</option><option>Diagnosing</option><option>Repairing</option><option>Ready</option><option>Delivered</option></select></div>
+            </div>
+            <div class="actions" style="margin-bottom:12px"><button type="button" class="btn secondary" id="clearFilters">Clear Filters</button><span class="filter-info" id="filterCount"></span></div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tracking ID</th><th>Customer</th><th>Phone</th><th>Device</th><th>Issue</th><th>Status</th><th>Update</th></tr></thead>
+                    <tbody id="recordsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section" id="historySection">
+        <div class="section-heading"><h2>Repair History</h2><p>View previous and current repair records with complete details.</p></div>
+        <div class="panel">
+            <div class="history-tools">
+                <div class="field"><label>Search by Tracking ID, Customer Name or Phone</label><input id="historySearch" placeholder="Search repair history..."></div>
+                <div class="field"><label>Filter by Status</label><select id="historyStatus"><option value="">All Status</option><option>Received</option><option>Diagnosing</option><option>Repairing</option><option>Ready</option><option>Delivered</option></select></div>
+            </div>
+            <div class="actions"><button class="btn secondary" type="button" id="clearHistory">Clear Filters</button></div>
+            <p class="history-count" id="historyCount">0 repair records</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tracking ID</th><th>Customer</th><th>Phone</th><th>Device</th><th>Date Created</th><th>Status</th><th>Bill Total</th><th>Details</th><th>Delete</th></tr></thead>
+                    <tbody id="historyTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section" id="newRepairSection">
+        <div class="section-heading"><h2>Create New Repair</h2><p>Register a new customer repair request.</p></div>
+        <div class="form-card">
+            <form id="repairForm">
+                <div class="form-grid">
+                    <div class="field"><label>Customer Name *</label><input id="newCustomer" required placeholder="Customer name"></div>
+                    <div class="field"><label>Customer Phone *</label><input id="newPhone" required placeholder="10-digit phone number"></div>
+                    <div class="field"><label>Device Type *</label><select id="newDevice" required><option value="">Select device</option><option>Mobile Phone</option><option>Bike</option><option>Laptop</option><option>Other</option></select></div>
+                    <div class="field"><label>Estimated Cost (₹) *</label><input type="number" id="newEstimate" min="0" required placeholder="Estimated amount"></div>
+                    <div class="field full"><label>Problem / Repair Description *</label><textarea id="newIssue" required placeholder="Describe the problem"></textarea></div>
+                    <div class="field full"><label>Initial Repair Photos</label><input type="file" id="newPhotos" accept="image/*" multiple></div>
+                </div>
+                <button class="btn" type="submit">Create Repair</button>
+                <p id="repairFeedback" style="margin-top:12px;color:#a5edc1"></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="page-section" id="approvalsSection">
+        <div class="section-heading"><h2>Customer Approvals</h2><p>Request customer permission for additional repair work.</p></div>
+        <div class="grid-two">
+            <div class="form-card">
+                <h3>Create Approval Request</h3>
+                <form id="approvalForm">
+                    <div class="field"><label>Select Repair</label><select id="approvalJob" required></select></div>
+                    <div class="field"><label>Additional Work Description</label><textarea id="approvalDescription" required placeholder="Explain the additional work"></textarea></div>
+                    <div class="field"><label>Additional Cost (₹)</label><input type="number" id="approvalAmount" min="0" required></div>
+                    <div class="field"><label>Supporting Photo (optional)</label><input type="file" id="approvalPhoto" accept="image/*"></div>
+                    <button class="btn">Send Approval Request</button>
+                    <p id="approvalFeedback" style="margin-top:12px;color:#a5edc1"></p>
+                </form>
+            </div>
+            <div class="panel"><h3>Approval History</h3><div id="approvalHistory"></div></div>
+        </div>
+    </section>
+
+    <section class="page-section" id="billSection">
+        <div class="section-heading"><h2>Digital Bill & Warranty</h2><p>Prepare the final repair bill and warranty details.</p></div>
+        <div class="grid-two">
+            <div class="form-card">
+                <h3>Create / Update Bill</h3>
+                <form id="billForm">
+                    <div class="field"><label>Select Repair</label><select id="billJob" required></select></div>
+                    <div class="field"><label>Labour Charges (₹)</label><input type="number" id="billLabour" min="0" required></div>
+                    <div class="field"><label>Parts Cost (₹)</label><input type="number" id="billParts" min="0" required></div>
+                    <div class="field"><label>Other Charges (₹)</label><input type="number" id="billOther" min="0" required></div>
+                    <div class="field"><label>Repair Notes</label><textarea id="billNotes" placeholder="Work completed details"></textarea></div>
+                    <div class="field"><label>Warranty Duration</label><select id="billWarranty"><option>No Warranty</option><option>7 Days</option><option>15 Days</option><option>30 Days</option><option>3 Months</option><option>6 Months</option><option>1 Year</option></select></div>
+                    <button class="btn">Save Bill & Warranty</button>
+                    <p id="billFeedback" style="margin-top:12px;color:#a5edc1"></p>
+                </form>
+            </div>
+            <div class="panel"><h3>Saved Bill Details</h3><div id="billHistory"></div></div>
+        </div>
+    </section>
+
+    <section class="page-section" id="messagesSection">
+        <div class="section-heading"><h2>Customer Messages</h2><p>Read customer messages and send replies.</p></div>
+        <div class="form-card">
+            <div class="field"><label>Select Repair</label><select id="messageJob"></select></div>
+            <div class="panel"><h3>Conversation</h3><div class="message-list" id="messageHistory"><p class="empty">Select a repair to view messages.</p></div></div>
+            <form id="replyForm">
+                <div class="field"><label>Reply to Customer</label><textarea id="shopReply" required placeholder="Type your reply..."></textarea></div>
+                <button class="btn">Send Reply</button>
+                <p id="replyFeedback" style="margin-top:12px;color:#a5edc1"></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="page-section" id="feedbackSection">
+        <div class="section-heading"><h2>Customer Feedback & Ratings</h2><p>View customer reviews and service ratings.</p></div>
+        <div class="stats">
+            <div class="feedback-stat"><small>Total Feedback</small><h2 id="totalFeedback">0</h2></div>
+            <div class="feedback-stat"><small>Average Rating</small><h2 id="averageRating">0.0 ★</h2></div>
+            <div class="feedback-stat"><small>5 Star Reviews</small><h2 id="fiveStarCount">0</h2></div>
+            <div class="feedback-stat"><small>Delivered Repairs</small><h2 id="feedbackDelivered">0</h2></div>
+        </div>
+        <div class="panel">
+            <div class="history-tools">
+                <div class="field"><label>Search by Customer or Tracking ID</label><input type="text" id="feedbackSearch" placeholder="Search feedback..."></div>
+                <div class="field"><label>Filter by Rating</label><select id="feedbackRatingFilter"><option value="">All Ratings</option><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option><option value="2">2 Stars</option><option value="1">1 Star</option></select></div>
+            </div>
+            <div class="actions"><button class="btn secondary" type="button" id="clearFeedbackFilters">Clear Filters</button></div>
+            <p class="history-count" id="feedbackCount">0 feedback records</p>
+            <div id="feedbackList"></div>
+        </div>
+    </section>
+
+    <section class="page-section" id="profileSection">
+        <div class="section-heading"><h2>Shop Profile</h2><p>Manage the contact details displayed to customers.</p></div>
+        <div class="grid-two">
+            <div class="form-card">
+                <h3>Shop Information</h3>
+                <form id="profileForm">
+                    <div class="field"><label>Shop Name</label><input id="shopName" required></div>
+                    <div class="field"><label>Phone Number</label><input id="shopPhone" required></div>
+                    <div class="field"><label>Shop Address</label><textarea id="shopAddress" required></textarea></div>
+                    <button class="btn">Save Shop Profile</button>
+                    <p id="profileFeedback" style="margin-top:12px;color:#a5edc1"></p>
+                </form>
+            </div>
+            <div class="panel"><h3>Profile Preview</h3><div class="profile-preview" id="profilePreview">Shop details will appear here.</div></div>
+        </div>
+    </section>
+</main>
+</div>
+
+<div class="details-modal" id="detailsModal">
+    <div class="modal-box">
+        <div class="modal-head"><h2>Complete Repair Details</h2><button class="close-btn" id="closeDetails">✕ Close</button></div>
+        <div id="detailsContent"></div>
+    </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+/* DARK / LIGHT THEME */
+
+const themeToggle=$("themeToggle");
+const themeIcon=$("themeIcon");
+const themeText=$("themeText");
+
+function applyTheme(theme){
+    if(theme!=="light" && theme!=="dark")theme="dark";
+
+    document.body.setAttribute("data-theme",theme);
+    localStorage.setItem("repairproof_theme",theme);
+
+    if(theme==="light"){
+        themeIcon.textContent="🌙";
+        themeText.textContent="Dark Mode";
+    }else{
+        themeIcon.textContent="☀️";
+        themeText.textContent="Light Mode";
+    }
+}
+
+const savedTheme=localStorage.getItem("repairproof_theme")||"dark";
+applyTheme(savedTheme);
+
+themeToggle.addEventListener("click",()=>{
+    const currentTheme=document.body.getAttribute("data-theme");
+    applyTheme(currentTheme==="dark"?"light":"dark");
+});
+
+function getJobs(){
+ try{
+  const data=JSON.parse(localStorage.getItem("repairproof_jobs")||"[]");
+  return Array.isArray(data)?data:[];
+ }catch(e){return []}
+}
+function saveJobs(jobs){localStorage.setItem("repairproof_jobs",JSON.stringify(jobs))}
+function codeOf(j){return j.trackingCode||j.code||j.trackingId||"Unknown"}
+function nameOf(j){return j.customerName||j.customer||j.name||""}
+function phoneOf(j){return j.customerPhone||j.phone||""}
+function deviceOf(j){return j.device||j.deviceType||""}
+function issueOf(j){return j.issue||j.problem||""}
+function statusOf(j){return j.status||j.repairStatus||"Received"}
+function money(v){return "₹"+Number(v||0).toLocaleString("en-IN")}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateNow(){return new Date().toLocaleString("en-IN")}
+function makeCode(){
+ let code,jobs=getJobs();
+ do{code="RP"+Math.random().toString(36).substring(2,9).toUpperCase()}
+ while(jobs.some(j=>codeOf(j)===code));
+ return code;
+}
+function getApprovals(job){
+ if(Array.isArray(job.approvals))return job.approvals;
+ if(job.approval)return [job.approval];
+ return [];
+}
+
+function addNotification(job,type,message){
+ if(!Array.isArray(job.notifications))job.notifications=[];
+ job.notifications.push({
+  id:"NOT"+Date.now()+Math.random().toString(36).substring(2,6),
+  type:type,
+  message:message,
+  date:dateNow(),
+  read:false
+ });
+}
+
+/* LOGIN */
+
+function showAdmin(){
+ $("loginScreen").classList.add("hidden");
+ $("adminLayout").classList.remove("hidden");
+ refreshAll();
+}
+
+if(localStorage.getItem("repairproof_user"))showAdmin();
+
+$("loginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=$("loginEmail").value.trim();
+ const password=$("loginPassword").value;
+ if(!email||!password){
+  $("loginError").textContent="Enter email and password.";
+  return;
+ }
+ localStorage.setItem("repairproof_user",email);
+ showAdmin();
+});
+
+$("logoutBtn").addEventListener("click",()=>{
+ localStorage.removeItem("repairproof_user");
+ $("adminLayout").classList.add("hidden");
+ $("loginScreen").classList.remove("hidden");
+});
+
+/* NAVIGATION */
+
+const titles={
+ dashboardSection:"Dashboard",
+ recordsSection:"Repair Records",
+ historySection:"Repair History",
+ newRepairSection:"New Repair",
+ approvalsSection:"Customer Approvals",
+ billSection:"Digital Bill",
+ messagesSection:"Customer Messages",
+ feedbackSection:"Feedback & Ratings",
+ profileSection:"Shop Profile"
+};
+
+document.querySelectorAll(".nav-btn[data-section]").forEach(btn=>{
+ btn.addEventListener("click",()=>showSection(btn.dataset.section));
+});
+
+function showSection(id){
+ const section=$(id);
+ if(!section)return;
+
+ document.querySelectorAll(".page-section").forEach(s=>s.classList.remove("active"));
+ section.classList.add("active");
+
+ document.querySelectorAll(".nav-btn[data-section]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.section===id);
+ });
+
+ $("pageTitle").textContent=titles[id]||"Dashboard";
+
+ if(id==="recordsSection")renderRecords();
+ if(id==="historySection")renderHistory();
+ if(id==="messagesSection")renderMessages();
+ if(id==="approvalsSection")renderApprovals();
+ if(id==="billSection")renderBillHistory();
+ if(id==="feedbackSection")renderFeedback();
+}
+
+/* IMAGE COMPRESSION */
+
+function readImage(file){
+ return new Promise(resolve=>{
+  if(!file){resolve(null);return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const canvas=document.createElement("canvas");
+    const max=850;
+    let w=img.width,h=img.height;
+    if(w>h&&w>max){h=Math.round(h*max/w);w=max}
+    else if(h>max){w=Math.round(w*max/h);h=max}
+    canvas.width=w;
+    canvas.height=h;
+    canvas.getContext("2d").drawImage(img,0,0,w,h);
+    resolve({name:file.name,data:canvas.toDataURL("image/jpeg",0.65)});
+   };
+   img.onerror=()=>resolve(null);
+   img.src=reader.result;
+  };
+  reader.onerror=()=>resolve(null);
+  reader.readAsDataURL(file);
+ });
+}
+
+async function readImages(files){
+ const result=[];
+ for(const file of Array.from(files||[])){
+  const img=await readImage(file);
+  if(img)result.push(img);
+ }
+ return result;
+}
+
+/* NEW REPAIR */
+
+$("repairForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const button=e.submitter;
+ button.disabled=true;
+ button.textContent="Creating...";
+
+ try{
+  const photos=await readImages($("newPhotos").files);
+  const jobs=getJobs(),code=makeCode();
+  const customer=$("newCustomer").value.trim();
+  const phone=$("newPhone").value.trim();
+  const device=$("newDevice").value;
+  const estimate=Number($("newEstimate").value);
+  const issue=$("newIssue").value.trim();
+
+  const job={
+   trackingCode:code,code,
+   customerName:customer,customer,
+   customerPhone:phone,phone,
+   device,issue,estimate,
+   status:"Received",createdAt:dateNow(),
+   photos,timeline:[{status:"Received",date:dateNow()}],
+   approvals:[],messages:[],notifications:[]
+  };
+
+  addNotification(job,"repair_created","Your repair has been registered. Tracking ID: "+code+". Current status: Received.");
+  jobs.push(job);
+  saveJobs(jobs);
+
+  $("repairFeedback").innerHTML="Repair created successfully! Tracking ID: <b>"+safe(code)+"</b>";
+  $("repairForm").reset();
+  refreshAll();
+ }catch(err){
+  $("repairFeedback").textContent="Could not create repair. Please try again.";
+ }finally{
+  button.disabled=false;
+  button.textContent="Create Repair";
+ }
+});
+
+/* DASHBOARD */
+
+function refreshAll(){
+ renderDashboard();
+ renderRecords();
+ renderHistory();
+ loadJobOptions();
+ renderApprovals();
+ renderBillHistory();
+ renderMessages();
+ renderFeedback();
+ loadProfile();
+}
+
+function renderDashboard(){
+ const jobs=getJobs();
+ $("totalRepairs").textContent=jobs.length;
+ $("inProgress").textContent=jobs.filter(j=>["Diagnosing","Repairing"].includes(statusOf(j))).length;
+ $("readyRepairs").textContent=jobs.filter(j=>statusOf(j)==="Ready").length;
+ $("deliveredRepairs").textContent=jobs.filter(j=>statusOf(j)==="Delivered").length;
+
+ const recent=jobs.slice(-5).reverse();
+
+ $("recentTable").innerHTML=recent.length?recent.map(j=>`
+ <tr><td>${safe(codeOf(j))}</td><td>${safe(nameOf(j))}</td><td>${safe(deviceOf(j))}</td><td><span class="status">${safe(statusOf(j))}</span></td></tr>
+ `).join(""):`<tr><td colspan="4" class="empty">No repair records yet.</td></tr>`;
+}
+
+/* SEARCH AND FILTER */
+
+function renderRecords(){
+ const query=$("recordSearch").value.trim().toLowerCase();
+ const selectedStatus=$("recordStatusFilter").value;
+
+ const jobs=getJobs().filter(j=>{
+  const code=codeOf(j).toLowerCase();
+  const name=nameOf(j).toLowerCase();
+  const phone=phoneOf(j).toLowerCase();
+  return (code.includes(query)||name.includes(query)||phone.includes(query))&&(!selectedStatus||statusOf(j)===selectedStatus);
+ }).reverse();
+
+ $("filterCount").textContent="Showing "+jobs.length+" repair(s)";
+
+ $("recordsTable").innerHTML=jobs.length?jobs.map(j=>`
+ <tr>
+ <td>${safe(codeOf(j))}</td><td>${safe(nameOf(j))}</td><td>${safe(phoneOf(j))}</td>
+ <td>${safe(deviceOf(j))}</td><td>${safe(issueOf(j))}</td>
+ <td><span class="status">${safe(statusOf(j))}</span></td>
+ <td><select class="status-select" data-code="${safe(codeOf(j))}">
+ ${["Received","Diagnosing","Repairing","Ready","Delivered"].map(s=>`<option ${statusOf(j)===s?"selected":""}>${s}</option>`).join("")}
+ </select></td>
+ </tr>`).join(""):`<tr><td colspan="7" class="empty">No repair records found.</td></tr>`;
+
+ document.querySelectorAll(".status-select").forEach(select=>{
+  select.addEventListener("change",()=>{
+   const allJobs=getJobs();
+   const index=allJobs.findIndex(j=>codeOf(j)===select.dataset.code);
+   if(index<0)return;
+
+   const job=allJobs[index],oldStatus=statusOf(job),newStatus=select.value;
+   if(oldStatus===newStatus)return;
+
+   job.status=newStatus;
+   job.repairStatus=newStatus;
+
+   if(!Array.isArray(job.timeline))job.timeline=[];
+   job.timeline.push({status:newStatus,date:dateNow()});
+
+   addNotification(job,"status_update","Your repair status has been updated from "+oldStatus+" to "+newStatus+".");
+   saveJobs(allJobs);
+   refreshAll();
+  });
+ });
+}
+
+$("recordSearch").addEventListener("input",renderRecords);
+$("recordStatusFilter").addEventListener("change",renderRecords);
+
+$("clearFilters").addEventListener("click",()=>{
+ $("recordSearch").value="";
+ $("recordStatusFilter").value="";
+ renderRecords();
+});
+
+/* REPAIR HISTORY */
+
+function renderHistory(){
+ const query=$("historySearch").value.trim().toLowerCase();
+ const selected=$("historyStatus").value;
+
+ const jobs=getJobs().filter(j=>{
+  const matches=codeOf(j).toLowerCase().includes(query)||
+   nameOf(j).toLowerCase().includes(query)||
+   phoneOf(j).toLowerCase().includes(query);
+  return matches&&(!selected||statusOf(j)===selected);
+ }).reverse();
+
+ $("historyCount").textContent="Showing "+jobs.length+" repair record(s)";
+
+ $("historyTable").innerHTML=jobs.length?jobs.map(j=>`
+ <tr>
+ <td>${safe(codeOf(j))}</td>
+ <td>${safe(nameOf(j))}</td>
+ <td>${safe(phoneOf(j))}</td>
+ <td>${safe(deviceOf(j))}</td>
+ <td>${safe(j.createdAt||j.date||"Not available")}</td>
+ <td><span class="status">${safe(statusOf(j))}</span></td>
+ <td>${j.bill?money(j.bill.total):"Not billed"}</td>
+ <td><button class="btn small view-history" data-code="${safe(codeOf(j))}">View Details</button></td>
+ <td><button class="btn danger small delete-history" data-code="${safe(codeOf(j))}">Delete</button></td>
+ </tr>
+ `).join(""):`<tr><td colspan="9" class="empty">No repair history found.</td></tr>`;
+
+ document.querySelectorAll(".view-history").forEach(btn=>{
+  btn.addEventListener("click",()=>showRepairDetails(btn.dataset.code));
+ });
+
+ document.querySelectorAll(".delete-history").forEach(btn=>{
+  btn.addEventListener("click",()=>deleteRepair(btn.dataset.code));
+ });
+}
+
+function deleteRepair(code){
+ const confirmed=confirm("Are you sure you want to delete repair "+code+"? This action cannot be undone.");
+ if(!confirmed)return;
+
+ const jobs=getJobs();
+ const updatedJobs=jobs.filter(j=>codeOf(j)!==code);
+
+ if(updatedJobs.length===jobs.length){
+  alert("Repair record not found.");
+  return;
+ }
+
+ saveJobs(updatedJobs);
+ $("detailsModal").classList.remove("open");
+ refreshAll();
+ alert("Repair record deleted successfully!");
+}
+
+$("historySearch").addEventListener("input",renderHistory);
+$("historyStatus").addEventListener("change",renderHistory);
+
+$("clearHistory").addEventListener("click",()=>{
+ $("historySearch").value="";
+ $("historyStatus").value="";
+ renderHistory();
+});
+
+/* COMPLETE HISTORY DETAILS */
+
+function showRepairDetails(code){
+ const job=getJobs().find(j=>codeOf(j)===code);
+ if(!job)return;
+
+ const photos=Array.isArray(job.photos)?job.photos:[];
+ const timeline=Array.isArray(job.timeline)?job.timeline:[];
+ const approvals=getApprovals(job);
+ const messages=Array.isArray(job.messages)?job.messages:[];
+ const notifications=Array.isArray(job.notifications)?job.notifications:[];
+ const bill=job.bill||null;
+ const feedback=job.feedback||null;
+
+ let html=`
+ <div class="detail-grid">
+ <div class="detail-item"><small>Tracking ID</small><p>${safe(codeOf(job))}</p></div>
+ <div class="detail-item"><small>Customer Name</small><p>${safe(nameOf(job))}</p></div>
+ <div class="detail-item"><small>Phone Number</small><p>${safe(phoneOf(job))}</p></div>
+ <div class="detail-item"><small>Device</small><p>${safe(deviceOf(job))}</p></div>
+ <div class="detail-item"><small>Problem / Issue</small><p>${safe(issueOf(job))}</p></div>
+ <div class="detail-item"><small>Estimated Cost</small><p>${money(job.estimate)}</p></div>
+ <div class="detail-item"><small>Current Status</small><p>${safe(statusOf(job))}</p></div>
+ <div class="detail-item"><small>Created Date</small><p>${safe(job.createdAt||job.date||"Not available")}</p></div>
+ </div>
+ <div class="detail-block"><h3>Repair Timeline</h3>
+ ${timeline.length?timeline.map(t=>`<div class="timeline-item"><strong>${safe(t.status||"Status updated")}</strong><small>${safe(t.date||"")}</small></div>`).join(""):'<p class="empty">No timeline details available.</p>'}
+ </div>
+ <div class="detail-block"><h3>Repair Photos</h3>
+ ${photos.length?photos.map(p=>p.data?`<img class="detail-photo" src="${p.data}" alt="Repair photo">`:"").join(""):'<p class="empty">No repair photos uploaded.</p>'}
+ </div>
+ <div class="detail-block"><h3>Customer Approvals</h3>
+ ${approvals.length?approvals.map(a=>`<div class="detail-line"><b>${safe(a.description||"Additional work")}</b><br>Amount: ${money(a.amount)}<br>Status: ${safe(a.status||"Pending")}<br>Date: ${safe(a.date||"Not available")}<br>${a.responseDate?"Response: "+safe(a.responseDate):""}${a.photo&&a.photo.data?`<br><img class="detail-photo" src="${a.photo.data}" alt="Approval photo">`:""}</div>`).join(""):'<p class="empty">No approval requests.</p>'}
+ </div>
+ <div class="detail-block"><h3>Digital Bill & Warranty</h3>
+ ${bill?`<div class="detail-line">Labour: ${money(bill.labour)}<br>Parts: ${money(bill.parts)}<br>Other: ${money(bill.other)}<br><b>Total: ${money(bill.total)}</b><br>Notes: ${safe(bill.notes||"No notes")}<br>Bill Date: ${safe(bill.date||"Not available")}<br>Warranty: ${safe(bill.warranty||"Not specified")}<br>Warranty Expiry: ${safe(bill.warrantyEnd||"Not specified")}</div>`:'<p class="empty">No bill created.</p>'}
+ </div>
+ <div class="detail-block"><h3>Customer Feedback & Rating</h3>
+ ${feedback&&feedback.rating?`<div class="detail-line"><div class="rating-stars">${"★".repeat(Math.min(5,Math.max(0,Number(feedback.rating)||0)))}${"☆".repeat(5-Math.min(5,Math.max(0,Number(feedback.rating)||0)))}</div><b>Rating: ${safe(feedback.rating)}/5</b><br>Comment: ${safe(feedback.comment||"No comment provided")}<br><small>Date: ${safe(feedback.date||"Not available")}</small></div>`:'<p class="empty">Customer has not submitted feedback yet.</p>'}
+ </div>
+ <div class="detail-block"><h3>Customer Notifications</h3>
+ ${notifications.length?notifications.map(n=>`<div class="detail-line"><b>${safe(n.type||"Notification")}</b><br>${safe(n.message||"")}<br><small>${safe(n.date||"")}</small></div>`).join(""):'<p class="empty">No notifications yet.</p>'}
+ </div>
+ <div class="detail-block"><h3>Customer Messages</h3>
+ ${messages.length?messages.map(m=>`<div class="detail-line"><b>${safe(m.sender||"Customer")}</b><br>${safe(m.text||m.message||"")}<br><small>${safe(m.date||"")}</small></div>`).join(""):'<p class="empty">No messages.</p>'}
+ </div>`;
+
+ $("detailsContent").innerHTML=html;
+ $("detailsModal").classList.add("open");
+}
+
+$("closeDetails").addEventListener("click",()=>$("detailsModal").classList.remove("open"));
+
+$("detailsModal").addEventListener("click",e=>{
+ if(e.target===$("detailsModal"))$("detailsModal").classList.remove("open");
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")$("detailsModal").classList.remove("open");
+});
+
+/* DROPDOWNS */
+
+function loadJobOptions(){
+ const jobs=getJobs();
+
+ ["approvalJob","billJob","messageJob"].forEach(id=>{
+  const el=$(id),previous=el.value;
+
+  el.innerHTML=jobs.length?jobs.map(j=>`<option value="${safe(codeOf(j))}">${safe(codeOf(j))} - ${safe(nameOf(j))}</option>`).join(""):'<option value="">No repair records available</option>';
+
+  if(jobs.some(j=>codeOf(j)===previous))el.value=previous;
+ });
+}
+
+/* APPROVALS */
+
+$("approvalForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const code=$("approvalJob").value;
+ const jobs=getJobs();
+ const index=jobs.findIndex(j=>codeOf(j)===code);
+
+ if(index<0){
+  $("approvalFeedback").textContent="Please create a repair record first.";
+  return;
+ }
+
+ const button=e.submitter;
+ button.disabled=true;
+
+ try{
+  const photo=await readImage($("approvalPhoto").files[0]);
+  const updatedJobs=getJobs();
+  const jobIndex=updatedJobs.findIndex(j=>codeOf(j)===code);
+
+  if(jobIndex<0)return;
+
+  const job=updatedJobs[jobIndex];
+
+  if(!Array.isArray(job.approvals))job.approvals=[];
+
+  const description=$("approvalDescription").value.trim();
+  const amount=Number($("approvalAmount").value);
+  const approval={description,amount,photo,status:"Pending",date:dateNow()};
+
+  job.approvals.push(approval);
+  job.approval=approval;
+
+  addNotification(job,"approval_request","The shop has requested your approval for additional work: "+description+". Additional cost: "+money(amount)+". Please review and respond.");
+
+  saveJobs(updatedJobs);
+  $("approvalForm").reset();
+  $("approvalFeedback").textContent="Approval request saved.";
+  refreshAll();
+ }catch(err){
+  $("approvalFeedback").textContent="Could not save approval request.";
+ }finally{
+  button.disabled=false;
+ }
+});
+
+function renderApprovals(){
+ const items=[];
+
+ getJobs().slice().reverse().forEach(job=>{
+  getApprovals(job).forEach(a=>items.push({job,a}));
+ });
+
+ $("approvalHistory").innerHTML=items.length?items.map(({job,a})=>`
+ <div class="message">
+ <strong>${safe(codeOf(job))} · ${safe(nameOf(job))}</strong>
+ <p>${safe(a.description||"Additional work")}</p>
+ <p>Amount: ${money(a.amount)}</p>
+ <span class="status ${(a.status||"Pending").toLowerCase()}">${safe(a.status||"Pending")}</span>
+ ${a.responseDate?`<small>Customer response: ${safe(a.responseDate)}</small>`:""}
+ </div>`).join(""):'<p class="empty">No approval requests yet.</p>';
+}
+
+/* BILL AND WARRANTY */
+
+$("billForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ const code=$("billJob").value;
+ const jobs=getJobs();
+ const index=jobs.findIndex(j=>codeOf(j)===code);
+
+ if(index<0){
+  $("billFeedback").textContent="Please create a repair record first.";
+  return;
+ }
+
+ const job=jobs[index];
+ const labour=Number($("billLabour").value);
+ const parts=Number($("billParts").value);
+ const other=Number($("billOther").value);
+ const total=labour+parts+other;
+ const warranty=$("billWarranty").value;
+
+ const days={"No Warranty":0,"7 Days":7,"15 Days":15,"30 Days":30,"3 Months":90,"6 Months":180,"1 Year":365}[warranty]||0;
+
+ const expiry=new Date();
+ if(days)expiry.setDate(expiry.getDate()+days);
+
+ job.bill={
+  labour,parts,other,total,
+  notes:$("billNotes").value.trim(),
+  date:dateNow(),
+  warranty,
+  warrantyEnd:days?expiry.toLocaleDateString("en-IN"):"Not applicable"
+ };
+
+ saveJobs(jobs);
+ $("billFeedback").textContent="Bill and warranty saved successfully.";
+ renderBillHistory();
+ renderHistory();
+});
+
+function renderBillHistory(){
+ const jobs=getJobs().filter(j=>j.bill).reverse();
+
+ $("billHistory").innerHTML=jobs.length?jobs.map(j=>`
+ <div class="message">
+ <strong>${safe(codeOf(j))} · ${safe(nameOf(j))}</strong>
+ <p>Labour: ${money(j.bill.labour)}</p>
+ <p>Parts: ${money(j.bill.parts)}</p>
+ <p>Other: ${money(j.bill.other)}</p>
+ <p><b>Total: ${money(j.bill.total)}</b></p>
+ <p>Warranty: ${safe(j.bill.warranty||"Not specified")}</p>
+ <p>Expiry: ${safe(j.bill.warrantyEnd||"Not specified")}</p>
+ </div>`).join(""):'<p class="empty">No bills created yet.</p>';
+}
+
+/* MESSAGES */
+
+$("messageJob").addEventListener("change",renderMessages);
+
+function renderMessages(){
+ const code=$("messageJob").value;
+ const job=getJobs().find(j=>codeOf(j)===code);
+
+ if(!job){
+  $("messageHistory").innerHTML='<p class="empty">No repair selected.</p>';
+  return;
+ }
+
+ const messages=Array.isArray(job.messages)?job.messages:[];
+
+ $("messageHistory").innerHTML=messages.length?messages.map(m=>`
+ <div class="message"><strong>${safe(m.sender||"Customer")}</strong><p>${safe(m.text||m.message||"")}</p><small>${safe(m.date||"")}</small></div>
+ `).join(""):'<p class="empty">No messages yet for this repair.</p>';
+
+ $("messageHistory").scrollTop=$("messageHistory").scrollHeight;
+}
+
+$("replyForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ const code=$("messageJob").value;
+ const text=$("shopReply").value.trim();
+ const jobs=getJobs();
+ const index=jobs.findIndex(j=>codeOf(j)===code);
+
+ if(index<0){
+  $("replyFeedback").textContent="Select a repair first.";
+  return;
+ }
+
+ if(!text)return;
+
+ if(!Array.isArray(jobs[index].messages))jobs[index].messages=[];
+
+ jobs[index].messages.push({sender:"Shop",text,date:dateNow()});
+ saveJobs(jobs);
+
+ $("shopReply").value="";
+ $("replyFeedback").textContent="Reply sent successfully.";
+
+ renderMessages();
+ renderHistory();
+});
+
+/* FEEDBACK AND RATINGS */
+
+function getFeedbackJobs(){
+ return getJobs().filter(job=>
+  job.feedback &&
+  Number(job.feedback.rating)>=1 &&
+  Number(job.feedback.rating)<=5
+ );
+}
+
+function renderFeedback(){
+ const allJobs=getJobs();
+ const feedbackJobs=getFeedbackJobs();
+
+ const total=feedbackJobs.length;
+ const totalStars=feedbackJobs.reduce((sum,job)=>sum+Number(job.feedback.rating),0);
+ const average=total?totalStars/total:0;
+ const fiveStars=feedbackJobs.filter(job=>Number(job.feedback.rating)===5).length;
+ const delivered=allJobs.filter(job=>statusOf(job)==="Delivered").length;
+
+ $("totalFeedback").textContent=total;
+ $("averageRating").textContent=average.toFixed(1)+" ★";
+ $("fiveStarCount").textContent=fiveStars;
+ $("feedbackDelivered").textContent=delivered;
+
+ const query=$("feedbackSearch").value.trim().toLowerCase();
+ const selectedRating=$("feedbackRatingFilter").value;
+
+ const filtered=feedbackJobs.filter(job=>{
+  const matchesText=
+   codeOf(job).toLowerCase().includes(query)||
+   nameOf(job).toLowerCase().includes(query)||
+   phoneOf(job).toLowerCase().includes(query);
+
+  const matchesRating=!selectedRating||
+   String(job.feedback.rating)===selectedRating;
+
+  return matchesText&&matchesRating;
+ }).reverse();
+
+ $("feedbackCount").textContent="Showing "+filtered.length+" feedback record(s)";
+
+ $("feedbackList").innerHTML=filtered.length?filtered.map(job=>{
+  const rating=Math.min(5,Math.max(1,Number(job.feedback.rating)||1));
+  const stars="★".repeat(rating)+"☆".repeat(5-rating);
+
+  return `
+   <div class="feedback-card">
+    <strong>${safe(nameOf(job))}</strong>
+    <p style="color:#b7a5b1;font-size:12px">Tracking ID: ${safe(codeOf(job))}</p>
+    <div class="rating-stars">${stars}</div>
+    <p><strong>Rating:</strong> ${rating}/5</p>
+    <p><strong>Feedback:</strong> ${safe(job.feedback.comment||"No comment provided")}</p>
+    <div class="feedback-meta">
+     Phone: ${safe(phoneOf(job))}<br>
+     Submitted: ${safe(job.feedback.date||"Not available")}
+    </div>
+    <div class="actions">
+     <button class="btn small view-history" data-code="${safe(codeOf(job))}">View Repair Details</button>
+    </div>
+   </div>
+  `;
+ }).join(""):'<p class="empty">No customer feedback found.</p>';
+
+ document.querySelectorAll("#feedbackList .view-history").forEach(button=>{
+  button.addEventListener("click",()=>{
+   showRepairDetails(button.dataset.code);
+  });
+ });
+}
+
+$("feedbackSearch").addEventListener("input",renderFeedback);
+$("feedbackRatingFilter").addEventListener("change",renderFeedback);
+
+$("clearFeedbackFilters").addEventListener("click",()=>{
+ $("feedbackSearch").value="";
+ $("feedbackRatingFilter").value="";
+ renderFeedback();
+});
+
+/* SHOP PROFILE */
+
+function loadProfile(){
+ let profile={};
+
+ try{
+  profile=JSON.parse(localStorage.getItem("repairproof_profile")||"{}");
+ }catch(e){}
+
+ $("shopName").value=profile.name||profile.shopName||"Fixora Repair & Care";
+ $("shopPhone").value=profile.phone||"";
+ $("shopAddress").value=profile.address||"";
+
+ updateProfilePreview();
+}
+
+function updateProfilePreview(){
+ $("profilePreview").innerHTML="<b>"+safe($("shopName").value)+"</b><br>Phone: "+safe($("shopPhone").value)+"<br>Address: "+safe($("shopAddress").value).replace(/\n/g,"<br>");
+}
+
+["shopName","shopPhone","shopAddress"].forEach(id=>{
+ $(id).addEventListener("input",updateProfilePreview);
+});
+
+$("profileForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ const profile={
+  name:$("shopName").value.trim(),
+  phone:$("shopPhone").value.trim(),
+  address:$("shopAddress").value.trim()
+ };
+
+ localStorage.setItem("repairproof_profile",JSON.stringify(profile));
+ $("profileFeedback").textContent="Shop profile saved successfully.";
+ updateProfilePreview();
+});
+
+/* INITIAL LOAD */
+
+try{
+ refreshAll();
+}catch(error){
+ console.error("RepairProof initialization error:",error);
+ $("loginError").textContent="Unable to load dashboard. Please refresh the page.";
+}
+</script>
+
+</body>
+</html>

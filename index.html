@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="RepairProof - A smart repair management platform for mobile and bike repair shops and customers.">
+<title>RepairProof | Smart Repair Management</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body data-theme="dark">
+
+<canvas id="flow-canvas" aria-hidden="true"></canvas>
+
+<div id="page-content">
+
+<div class="announcement">
+    <span>✦</span>
+    A smarter way to manage repairs. Built for shops, designed for trust.
+</div>
+
+<header class="navbar">
+
+    <a class="logo" href="#home" aria-label="RepairProof Home">
+        <img src="repairproof-logo.webp.png" alt="RepairProof Logo">
+    </a>
+
+    <nav class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#features">Features</a>
+        <a href="#process">How It Works</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+
+        <button class="theme-toggle" id="themeToggle" type="button">
+            <span id="themeIcon">☀</span>
+            <span id="themeText">Light</span>
+        </button>
+
+        <a href="customer.html" class="nav-track">
+            Track a Repair
+        </a>
+
+        
+        <a href="admin.html" class="nav-login">
+            Shop Portal <span>↗</span>
+        </a>
+
+    </div>
+
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-glow"></div>
+    <div class="hero-shape hero-shape-one"></div>
+    <div class="hero-shape hero-shape-two"></div>
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <span class="live-dot"></span>
+            SMART REPAIR MANAGEMENT PLATFORM
+        </div>
+
+        <h1>
+            Repairs without<br>
+            doubts. <span>Proof<br>at every step.</span>
+        </h1>
+
+        <p class="hero-description">
+            Manage repair jobs, share photo evidence, track progress
+            and keep customers informed. Make every repair transparent
+            with RepairProof.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="admin.html" class="button-primary">
+                <i data-lucide="send"></i>
+                Explore Shop Portal
+                <span>↗</span>
+            </a>
+
+            <a href="customer.html" class="button-secondary">
+                Track My Repair
+                <span>→</span>
+            </a>
+
+        </div>
+
+        <div class="hero-highlights">
+
+            <div class="highlight-item">
+                <span class="highlight-icon">
+                    <i data-lucide="shield-check"></i>
+                </span>
+                <span>Transparent<br>Repairs</span>
+            </div>
+
+            <div class="highlight-item">
+                <span class="highlight-icon">
+                    <i data-lucide="zap"></i>
+                </span>
+                <span>Real-Time<br>Updates</span>
+            </div>
+
+            <div class="highlight-item">
+                <span class="highlight-icon">
+                    <i data-lucide="handshake"></i>
+                </span>
+                <span>Trusted<br>Service</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HERO IMAGE -->
+
+    <div class="hero-visual">
+
+        <img
+            src="repairproof-boy-bike.png"
+            alt="RepairProof mechanic standing beside a motorcycle"
+            class="hero-image"
+        >
+
+        <div class="image-overlay"></div>
+
+        <!-- FLOATING TRACKING CARD -->
+
+        <div class="tracking-card">
+
+            <div class="tracking-card-top">
+                <div>
+                    <span class="tracking-label">REPAIR TRACKING</span>
+                    <h3>#RP-2026-045</h3>
+                </div>
+
+                <span class="tracking-icon">
+                    <i data-lucide="smartphone"></i>
+                </span>
+            </div>
+
+            <div class="tracking-status">
+                <span class="status-dot"></span>
+                <span>In Progress</span>
+            </div>
+
+            <div class="tracking-timeline">
+
+                <div class="tracking-step completed">
+                    <span class="step-circle">✓</span>
+                    <div>
+                        <strong>Received</strong>
+                        <small>Repair registered</small>
+                    </div>
+                </div>
+
+                <div class="tracking-step active">
+                    <span class="step-circle"></span>
+                    <div>
+                        <strong>In Progress</strong>
+                        <small>Technician working</small>
+                    </div>
+                </div>
+
+                <div class="tracking-step">
+                    <span class="step-circle"></span>
+                    <div>
+                        <strong>Quality Check</strong>
+                        <small>Final inspection</small>
+                    </div>
+                </div>
+
+                <div class="tracking-step">
+                    <span class="step-circle"></span>
+                    <div>
+                        <strong>Ready</strong>
+                        <small>Ready for delivery</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image-label">
+            <span class="live-dot"></span>
+            MOBILE & BIKE REPAIR MANAGEMENT
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats-strip">
+
+    <div><strong>01</strong><span>Centralised repair records</span></div>
+    <div><strong>02</strong><span>Photo-based evidence</span></div>
+    <div><strong>03</strong><span>Customer repair tracking</span></div>
+    <div><strong>04</strong><span>Feedback and ratings</span></div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features section" id="features">
+
+    <div class="section-heading">
+        <span class="section-tag">THE REPAIRPROOF ADVANTAGE</span>
+        <h2>Not just repair management.<br><span>A complete proof system.</span></h2>
+        <p>Everything a repair business needs to organise work and keep customers informed.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card feature-large">
+            <div class="feature-top">
+                <span class="feature-number">01 — DOCUMENT</span>
+                <span class="feature-symbol">▧</span>
+            </div>
+            <h3>Every repair.<br>Visually documented.</h3>
+            <p>Capture device condition before repair, during work and after completion. Keep evidence connected to each job.</p>
+
+            <div class="mini-gallery">
+                <div class="gallery-tile">
+                    <img src="https://static.mywebsites360.com/af72e4714bdf4f0bb074e99215687dca/i/e361d761357749b7a320e41239f1177e/1/4SoifmQpDrHbZJ6W43KaU/BlogArtboard%201.jpg" alt="Broken mobile screen">
+                    <span>BEFORE</span>
+                </div>
+                <div class="gallery-tile">
+                    <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=500" alt="Mobile phone during repair">
+                    <span>DURING</span>
+                </div>
+                <div class="gallery-tile">
+                    <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600" alt="Repaired smartphone">
+                    <span>AFTER</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-top">
+                <span class="feature-number">02 — APPROVE</span>
+                <span class="feature-symbol">✓</span>
+            </div>
+            <h3>No extra work<br>without approval.</h3>
+            <p>Share additional work details, photos and charges. Customers can approve or reject the request.</p>
+            <div class="mini-approval">
+                <span>Additional repair</span>
+                <strong>₹1,200</strong>
+                <div class="mini-buttons">
+                    <b>Approve</b>
+                    <b>Reject</b>
+                </div>
+            </div>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-top">
+                <span class="feature-number">03 — TRACK</span>
+                <span class="feature-symbol">⌁</span>
+            </div>
+            <h3>Know every<br>repair update.</h3>
+            <p>Customers can follow repair progress using their unique tracking code and registered phone number.</p>
+            <div class="mini-timeline">
+                <span>✓ Repair received</span>
+                <span>✓ Inspection completed</span>
+                <span class="timeline-active">● Repair in progress</span>
+            </div>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-top">
+                <span class="feature-number">04 — BILL</span>
+                <span class="feature-symbol">₹</span>
+            </div>
+            <h3>Digital bills.<br>Clear charges.</h3>
+            <p>Maintain repair costs, additional charges and final payment details in one record.</p>
+            <div class="mini-invoice">
+                <span>Sample repair invoice</span>
+                <strong>₹3,450</strong>
+                <small>Illustrative amount</small>
+            </div>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-top">
+                <span class="feature-number">05 — PROTECT</span>
+                <span class="feature-symbol">✧</span>
+            </div>
+            <h3>Warranty records<br>made simple.</h3>
+            <p>Record warranty duration, expiry date and service details for completed repairs.</p>
+            <div class="warranty-badge">✦ WARRANTY RECORDED</div>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-top">
+                <span class="feature-number">06 — CONNECT</span>
+                <span class="feature-symbol">↗</span>
+            </div>
+            <h3>One place for<br>every conversation.</h3>
+            <p>Keep customer messages and repair-related communication connected to each job.</p>
+            <div class="message-preview">
+                <span>Customer message</span>
+                <p>When will my repair be ready?</p>
+            </div>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-top">
+                <span class="feature-number">07 — FEEDBACK</span>
+                <span class="feature-symbol">★</span>
+            </div>
+            <h3>Customer opinions.<br>Valuable feedback.</h3>
+            <p>Customers can rate completed repairs and share comments about their service experience.</p>
+            <div class="warranty-badge">★ CUSTOMER RATINGS</div>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section class="process-section section" id="process">
+
+    <div class="process-left">
+        <span class="section-tag">A CLEARER WORKFLOW</span>
+        <h2>From repair intake<br>to <span>delivery.</span></h2>
+        <p>Keep your entire repair journey organised with one simple workflow.</p>
+        <a href="admin.html" class="button-primary">Manage Repairs ↗</a>
+    </div>
+
+    <div class="process-list">
+
+        <div class="process-item">
+            <span>01</span>
+            <div>
+                <h3>Register the repair</h3>
+                <p>Enter customer details, device information, issue and initial photos.</p>
+            </div>
+            <b>↗</b>
+        </div>
+
+        <div class="process-item">
+            <span>02</span>
+            <div>
+                <h3>Diagnose and document</h3>
+                <p>Record the issue and upload evidence for important repair stages.</p>
+            </div>
+            <b>↗</b>
+        </div>
+
+        <div class="process-item">
+            <span>03</span>
+            <div>
+                <h3>Request customer approval</h3>
+                <p>Send additional work requests and record the customer's decision.</p>
+            </div>
+            <b>↗</b>
+        </div>
+
+        <div class="process-item">
+            <span>04</span>
+            <div>
+                <h3>Complete and deliver</h3>
+                <p>Update the final status and save bill and warranty details.</p>
+            </div>
+            <b>↗</b>
+        </div>
+
+        <div class="process-item">
+            <span>05</span>
+            <div>
+                <h3>Collect customer feedback</h3>
+                <p>Let customers rate the service after the repair is delivered.</p>
+            </div>
+            <b>↗</b>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT / PORTALS -->
+
+<section class="portal-section section" id="about">
+
+    <div class="section-heading">
+        <span class="section-tag">BUILT FOR BOTH SIDES</span>
+        <h2>One platform.<br><span>Two connected experiences.</span></h2>
+    </div>
+
+    <div class="portal-grid">
+
+        <div class="portal-card shop-portal">
+            <span class="portal-label">FOR REPAIR BUSINESSES</span>
+            <div class="portal-graphic">R<span>+</span></div>
+            <h3>Your shop.<br>Your complete control.</h3>
+            <p>Manage jobs, update repair progress, upload evidence, request approvals and maintain bills.</p>
+            <a href="admin.html">Open Shop Portal <span>↗</span></a>
+        </div>
+
+        <div class="portal-card customer-portal">
+            <span class="portal-label">FOR CUSTOMERS</span>
+            <div class="portal-graphic">✓</div>
+            <h3>Your device.<br>Your peace of mind.</h3>
+            <p>Track repairs, view evidence, approve extra work and access bills and warranty records.</p>
+            <a href="customer.html">Track Your Repair <span>↗</span></a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINAL BANNER -->
+
+<section class="final-banner">
+    <div class="banner-glow"></div>
+    <span>THE FUTURE OF TRUSTED REPAIRS</span>
+    <h2>Don't just say it's repaired.<br><em>Show the proof.</em></h2>
+    <p>Give customers a better repair experience with RepairProof.</p>
+    <a href="admin.html" class="button-light">Build Trust With RepairProof ↗</a>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <a class="logo" href="#home" aria-label="RepairProof Home">
+        <img src="images/repairproof-logo.webp" alt="RepairProof Logo">
+    </a>
+
+    <p>Every repair. Every proof. Total trust.</p>
+
+    <div class="footer-links">
+        <a href="#features">Features</a>
+        <a href="admin.html">Shop Portal</a>
+        <a href="customer.html">Customer Portal</a>
+    </div>
+
+    <small>© 2026 RepairProof. All rights reserved.</small>
+
+</footer>
+
+</div>
+
+<script>
+
+/* ICONS */
+
+if (window.lucide) {
+    lucide.createIcons();
+}
+
+/* DARK / LIGHT THEME */
+
+const themeToggle = document.getElementById("themeToggle");
+const themeIcon = document.getElementById("themeIcon");
+const themeText = document.getElementById("themeText");
+
+function applyTheme(theme) {
+
+    if (theme !== "light" && theme !== "dark") {
+        theme = "dark";
+    }
+
+    document.body.setAttribute("data-theme", theme);
+
+    localStorage.setItem("repairproof_theme", theme);
+
+    if (theme === "light") {
+        themeIcon.textContent = "☾";
+        themeText.textContent = "Dark";
+        themeToggle.setAttribute("aria-label", "Switch to dark mode");
+    } else {
+        themeIcon.textContent = "☀";
+        themeText.textContent = "Light";
+        themeToggle.setAttribute("aria-label", "Switch to light mode");
+    }
+}
+
+applyTheme(localStorage.getItem("repairproof_theme") || "dark");
+
+themeToggle.addEventListener("click", () => {
+
+    const currentTheme = document.body.getAttribute("data-theme");
+
+    applyTheme(currentTheme === "dark" ? "light" : "dark");
+
+});
+
+/* NETWORK PARTICLES */
+
+const canvas = document.getElementById("flow-canvas");
+const ctx = canvas.getContext("2d");
+
+let width = window.innerWidth;
+let height = window.innerHeight;
+let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const particles = [];
+
+const particleColors = [
+    "255,39,133",
+    "245,139,185",
+    "242,11,101",
+    "255,190,210",
+    "255,255,255"
+];
+
+const connectionDistance = 170;
+
+function resizeCanvas() {
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    createParticles();
+
+}
+
+function createParticles() {
+
+    particles.length = 0;
+
+    const count = width < 750 ? 45 : 110;
+
+    for (let i = 0; i < count; i++) {
+
+        particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            radius: Math.random() * 2 + .8,
+            speedY: Math.random() * .23 + .08,
+            speedX: (Math.random() - .5) * .16,
+            opacity: Math.random() * .55 + .3,
+            twinkle: Math.random() * Math.PI * 2,
+            color: particleColors[Math.floor(Math.random() * particleColors.length)]
+        });
+
+    }
+
+}
+
+function drawBackgroundGlow() {
+
+    const glow = ctx.createRadialGradient(
+        width * .8,
+        height * .6,
+        0,
+        width * .8,
+        height * .6,
+        Math.max(width, height) * .45
+    );
+
+    glow.addColorStop(0, "rgba(242,11,101,.12)");
+    glow.addColorStop(1, "rgba(242,11,101,0)");
+
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, width, height);
+
+}
+
+function drawConnections() {
+
+    for (let i = 0; i < particles.length; i++) {
+
+        for (let j = i + 1; j < particles.length; j++) {
+
+            const p1 = particles[i];
+            const p2 = particles[j];
+
+            const dx = p1.x - p2.x;
+            const dy = p1.y - p2.y;
+
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < connectionDistance) {
+
+                const opacity = (1 - distance / connectionDistance) * .28;
+
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+
+                ctx.strokeStyle = `rgba(255,39,133,${opacity})`;
+                ctx.lineWidth = .8;
+                ctx.stroke();
+
+            }
+
+        }
+
+    }
+
+}
+
+function drawParticles() {
+
+    particles.forEach(p => {
+
+        const pulse = .72 + Math.sin(p.twinkle) * .28;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+
+        ctx.fillStyle = `rgba(${p.color},${p.opacity * pulse})`;
+
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = `rgba(${p.color},.65)`;
+
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+
+    });
+
+}
+
+let animationFrame;
+let lastTime = 0;
+
+function animateParticles(timestamp = 0) {
+
+    const delta = Math.min((timestamp - lastTime) / 16.67 || 1, 2);
+
+    lastTime = timestamp;
+
+    ctx.clearRect(0, 0, width, height);
+
+    drawBackgroundGlow();
+
+    if (!reducedMotion) {
+
+        particles.forEach(p => {
+
+            p.twinkle += .008 * delta;
+
+            p.y -= p.speedY * delta;
+            p.x += (p.speedX + Math.sin(p.twinkle) * .025) * delta;
+
+            if (p.y < -10) {
+                p.y = height + 10;
+                p.x = Math.random() * width;
+            }
+
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+
+        });
+
+    }
+
+    drawConnections();
+    drawParticles();
+
+    if (!reducedMotion && !document.hidden) {
+        animationFrame = requestAnimationFrame(animateParticles);
+    }
+
+}
+
+resizeCanvas();
+
+if (reducedMotion) {
+    animateParticles();
+} else {
+    animationFrame = requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+document.addEventListener("visibilitychange", () => {
+
+    if (!document.hidden && !reducedMotion) {
+
+        lastTime = 0;
+
+        cancelAnimationFrame(animationFrame);
+
+        animationFrame = requestAnimationFrame(animateParticles);
+
+    }
+
+});
+
+/* SCROLL REVEAL */
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, { threshold: .12 });
+
+    document.querySelectorAll(".feature-card, .process-item, .portal-card").forEach(item => {
+
+        item.classList.add("reveal");
+
+        observer.observe(item);
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
